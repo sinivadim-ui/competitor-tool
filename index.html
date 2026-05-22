@@ -1,0 +1,671 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
+
+.cp * { box-sizing: border-box !important; margin: 0 !important; padding: 0 !important; }
+.cp {
+  width: 100% !important;
+  background: #0a0a0a !important;
+  color: #e8e8e8 !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  overflow: hidden !important;
+}
+.cp-mono { font-family: 'IBM Plex Mono', monospace !important; }
+
+/* HEADER */
+.cp-header {
+  background: #111 !important;
+  border-bottom: 1px solid #1e1e1e !important;
+  padding: 20px 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+.cp-logo { font-family: 'IBM Plex Mono', monospace !important; font-size: 13px !important; letter-spacing: 3px !important; color: #c8ff00 !important; font-weight: 700 !important; }
+.cp-logo-sub { font-size: 10px !important; color: #444 !important; letter-spacing: 2px !important; margin-top: 3px !important; font-family: 'IBM Plex Mono', monospace !important; }
+
+/* MAIN */
+.cp-main { padding: 32px 36px !important; }
+
+/* STEPS NAV */
+.cp-steps-nav { display: flex !important; gap: 0 !important; margin-bottom: 32px !important; border-bottom: 1px solid #1e1e1e !important; }
+.cp-step-tab {
+  padding: 12px 24px !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  color: #444 !important;
+  border-bottom: 2px solid transparent !important;
+  margin-bottom: -1px !important;
+  cursor: default !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.cp-step-tab.active { color: #c8ff00 !important; border-bottom-color: #c8ff00 !important; }
+.cp-step-tab.done { color: #666 !important; }
+.cp-step-num {
+  width: 20px !important; height: 20px !important;
+  border-radius: 50% !important;
+  border: 1px solid currentColor !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 10px !important;
+  flex-shrink: 0 !important;
+}
+.cp-step-tab.done .cp-step-num { background: #1a2e00 !important; border-color: #c8ff00 !important; color: #c8ff00 !important; }
+
+/* CARD */
+.cp-card {
+  background: #111 !important;
+  border: 1px solid #1e1e1e !important;
+  border-radius: 4px !important;
+  padding: 28px !important;
+  margin-bottom: 16px !important;
+}
+.cp-card-tag { font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; letter-spacing: 3px !important; color: #c8ff00 !important; background: rgba(200,255,0,0.07) !important; padding: 3px 10px !important; border-radius: 2px !important; display: inline-block !important; margin-bottom: 20px !important; }
+
+/* LABEL */
+.cp-label { font-size: 10px !important; letter-spacing: 2px !important; text-transform: uppercase !important; color: #555 !important; margin-bottom: 8px !important; display: block !important; font-family: 'IBM Plex Mono', monospace !important; }
+
+/* INPUT */
+.cp-input {
+  width: 100% !important;
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+  color: #e8e8e8 !important;
+  padding: 12px 16px !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 13px !important;
+  outline: none !important;
+  border-radius: 2px !important;
+  transition: border-color .2s !important;
+  display: block !important;
+  margin-bottom: 16px !important;
+}
+.cp-input:focus { border-color: #c8ff00 !important; }
+.cp-input::placeholder { color: #333 !important; }
+
+.cp-row2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+
+/* BUTTONS */
+.cp-btn {
+  background: #c8ff00 !important;
+  color: #000 !important;
+  border: none !important;
+  padding: 13px 28px !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  border-radius: 2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: opacity .2s !important;
+}
+.cp-btn:disabled { opacity: .4 !important; cursor: not-allowed !important; }
+.cp-btn-ghost {
+  background: transparent !important;
+  color: #555 !important;
+  border: 1px solid #2a2a2a !important;
+  padding: 12px 20px !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  border-radius: 2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.cp-btn-ghost:hover { border-color: #444 !important; color: #999 !important; }
+.cp-btn-green {
+  background: #1a2e00 !important;
+  color: #c8ff00 !important;
+  border: 1px solid #c8ff00 !important;
+  padding: 13px 28px !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  border-radius: 2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* PROGRESS */
+.cp-progress-wrap { margin-bottom: 24px !important; }
+.cp-progress-bar-bg { height: 3px !important; background: #1e1e1e !important; border-radius: 2px !important; overflow: hidden !important; margin: 8px 0 !important; }
+.cp-progress-bar { height: 100% !important; background: #c8ff00 !important; border-radius: 2px !important; transition: width .4s ease !important; }
+.cp-progress-info { display: flex !important; justify-content: space-between !important; }
+.cp-progress-label { font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; color: #555 !important; letter-spacing: 2px !important; }
+.cp-progress-count { font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; color: #c8ff00 !important; }
+
+/* STATUS ITEMS */
+.cp-status-list { display: flex !important; flex-direction: column !important; gap: 8px !important; margin-top: 16px !important; }
+.cp-status-item { display: flex !important; align-items: center !important; gap: 10px !important; padding: 10px 14px !important; background: #0a0a0a !important; border: 1px solid #1a1a1a !important; border-radius: 2px !important; }
+.cp-status-dot { width: 8px !important; height: 8px !important; border-radius: 50% !important; flex-shrink: 0 !important; }
+.cp-status-dot.idle { background: #333 !important; }
+.cp-status-dot.loading { background: #ffaa00 !important; box-shadow: 0 0 8px #ffaa00 !important; animation: cpPulse 1s infinite !important; }
+.cp-status-dot.done { background: #c8ff00 !important; box-shadow: 0 0 6px #c8ff00 !important; }
+.cp-status-dot.error { background: #ff4444 !important; }
+.cp-status-url { font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; color: #666 !important; flex: 1 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.cp-status-state { font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; color: #444 !important; letter-spacing: 1px !important; }
+.cp-status-state.done { color: #c8ff00 !important; }
+.cp-status-state.loading { color: #ffaa00 !important; }
+.cp-status-state.error { color: #ff4444 !important; }
+
+/* FOUND URLS */
+.cp-found-list { display: flex !important; flex-direction: column !important; gap: 6px !important; margin-top: 12px !important; }
+.cp-found-item { display: flex !important; align-items: center !important; gap: 10px !important; padding: 10px 14px !important; background: #0a0a0a !important; border: 1px solid #1e1e1e !important; border-radius: 2px !important; }
+.cp-found-check { width: 16px !important; height: 16px !important; accent-color: #c8ff00 !important; cursor: pointer !important; flex-shrink: 0 !important; }
+.cp-found-url { font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; color: #999 !important; flex: 1 !important; }
+.cp-found-name { font-size: 12px !important; color: #e8e8e8 !important; font-weight: 600 !important; }
+
+/* RESULTS GRID */
+.cp-results-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important; gap: 16px !important; }
+.cp-result-card {
+  background: #111 !important;
+  border: 1px solid #1e1e1e !important;
+  border-top: 2px solid #c8ff00 !important;
+  border-radius: 4px !important;
+  padding: 24px !important;
+}
+.cp-result-name { font-size: 15px !important; font-weight: 700 !important; color: #c8ff00 !important; margin-bottom: 4px !important; }
+.cp-result-url { font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; color: #444 !important; margin-bottom: 16px !important; }
+.cp-result-section { margin-bottom: 14px !important; }
+.cp-result-section-title { font-family: 'IBM Plex Mono', monospace !important; font-size: 9px !important; letter-spacing: 3px !important; color: #444 !important; text-transform: uppercase !important; margin-bottom: 6px !important; }
+.cp-tags { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; }
+.cp-tag { background: #1a1a1a !important; border: 1px solid #2a2a2a !important; font-size: 10px !important; padding: 3px 8px !important; border-radius: 2px !important; color: #ccc !important; }
+.cp-price-row { font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; color: #c8ff00 !important; margin-bottom: 3px !important; }
+.cp-weak-item { font-size: 11px !important; color: #ff8888 !important; margin-bottom: 3px !important; padding-left: 12px !important; border-left: 2px solid #ff444433 !important; }
+.cp-opp-item { font-size: 11px !important; color: #aaffaa !important; margin-bottom: 3px !important; padding-left: 12px !important; border-left: 2px solid #00ff0033 !important; }
+.cp-quality-badge { display: inline-block !important; font-size: 10px !important; padding: 2px 8px !important; border-radius: 2px !important; font-family: 'IBM Plex Mono', monospace !important; letter-spacing: 1px !important; }
+
+/* TABLE */
+.cp-table-wrap { overflow-x: auto !important; border: 1px solid #1e1e1e !important; border-radius: 4px !important; }
+.cp-table { width: 100% !important; border-collapse: collapse !important; font-size: 12px !important; }
+.cp-table th { text-align: left !important; padding: 10px 14px !important; background: #161616 !important; color: #444 !important; font-size: 9px !important; letter-spacing: 2px !important; text-transform: uppercase !important; border-bottom: 1px solid #1e1e1e !important; font-family: 'IBM Plex Mono', monospace !important; white-space: nowrap !important; }
+.cp-table td { padding: 10px 14px !important; border-bottom: 1px solid #161616 !important; vertical-align: top !important; font-size: 11px !important; }
+.cp-table tr:nth-child(even) td { background: #0d0d0d !important; }
+
+/* TABS */
+.cp-tabs { display: flex !important; border-bottom: 1px solid #1e1e1e !important; margin-bottom: 20px !important; gap: 0 !important; }
+.cp-tab { padding: 10px 20px !important; font-family: 'IBM Plex Mono', monospace !important; font-size: 10px !important; letter-spacing: 2px !important; text-transform: uppercase !important; color: #444 !important; border-bottom: 2px solid transparent !important; margin-bottom: -1px !important; cursor: pointer !important; background: none !important; border-top: none !important; border-left: none !important; border-right: none !important; }
+.cp-tab.active { color: #c8ff00 !important; border-bottom-color: #c8ff00 !important; }
+
+/* TOPBAR */
+.cp-topbar { display: flex !important; align-items: center !important; justify-content: space-between !important; margin-bottom: 20px !important; flex-wrap: wrap !important; gap: 12px !important; }
+
+/* UTIL */
+.cp-flex { display: flex !important; gap: 12px !important; flex-wrap: wrap !important; align-items: center !important; }
+.cp-mt { margin-top: 16px !important; }
+.cp-empty { text-align: center !important; padding: 64px 20px !important; color: #333 !important; }
+.cp-empty-icon { font-size: 40px !important; margin-bottom: 16px !important; opacity: .3 !important; }
+.cp-empty-text { font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; letter-spacing: 2px !important; }
+
+@keyframes cpPulse { 0%,100% { opacity:1 } 50% { opacity:.3 } }
+
+@media(max-width:600px){
+  .cp-main { padding: 20px !important; }
+  .cp-header { padding: 16px 20px !important; }
+  .cp-row2 { grid-template-columns: 1fr !important; }
+  .cp-steps-nav { overflow-x: auto !important; }
+}
+</style>
+
+<div class="cp" id="cpApp">
+
+  <!-- HEADER -->
+  <div class="cp-header">
+    <div>
+      <div class="cp-logo">⬡ COMPETITOR INTEL</div>
+      <div class="cp-logo-sub">AI-парсер конкурентов</div>
+    </div>
+    <div id="cpExportBtn" style="display:none">
+      <button class="cp-btn-green" onclick="cpExportCSV()">↓ Скачать CSV</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="cp-main">
+
+    <!-- STEP TABS -->
+    <div class="cp-steps-nav">
+      <div class="cp-step-tab active" id="cpTab1">
+        <div class="cp-step-num">1</div> Поиск конкурентов
+      </div>
+      <div class="cp-step-tab" id="cpTab2">
+        <div class="cp-step-num">2</div> Выбор сайтов
+      </div>
+      <div class="cp-step-tab" id="cpTab3">
+        <div class="cp-step-num">3</div> Анализ
+      </div>
+      <div class="cp-step-tab" id="cpTab4">
+        <div class="cp-step-num">4</div> Результаты
+      </div>
+    </div>
+
+    <!-- STEP 1: SEARCH -->
+    <div id="cpStep1">
+      <div class="cp-card">
+        <div class="cp-card-tag">// ШАГ 1 — НАЙТИ КОНКУРЕНТОВ</div>
+        <div class="cp-row2">
+          <div>
+            <label class="cp-label">Сфера деятельности</label>
+            <input class="cp-input" id="cpNiche" placeholder="Автошкола, стоматология, доставка еды..." />
+          </div>
+          <div>
+            <label class="cp-label">Регион / Город</label>
+            <input class="cp-input" id="cpRegion" placeholder="Москва, Казань, Россия..." />
+          </div>
+        </div>
+        <div>
+          <label class="cp-label">Дополнительно (необязательно)</label>
+          <input class="cp-input" id="cpExtra" placeholder="Ценовой сегмент, специализация..." />
+        </div>
+        <div class="cp-flex">
+          <button class="cp-btn" id="cpSearchBtn" onclick="cpSearchCompetitors()">▶ Найти конкурентов</button>
+          <span style="font-size:11px;color:#444;font-family:'IBM Plex Mono',monospace">или</span>
+          <button class="cp-btn-ghost" onclick="cpShowManual()">+ Ввести URL вручную</button>
+        </div>
+      </div>
+
+      <!-- MANUAL URLS -->
+      <div id="cpManualBlock" style="display:none">
+        <div class="cp-card">
+          <div class="cp-card-tag">// РУЧНОЙ ВВОД</div>
+          <div id="cpManualUrls">
+            <input class="cp-input" placeholder="https://competitor1.ru" oninput="cpSyncManual(this)" />
+            <input class="cp-input" placeholder="https://competitor2.ru" oninput="cpSyncManual(this)" />
+            <input class="cp-input" placeholder="https://competitor3.ru" oninput="cpSyncManual(this)" />
+          </div>
+          <div class="cp-flex cp-mt">
+            <button class="cp-btn-ghost" onclick="cpAddManualRow()">+ Добавить строку</button>
+            <button class="cp-btn" onclick="cpGoToAnalyze()">▶ Анализировать</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCHING INDICATOR -->
+      <div id="cpSearching" style="display:none">
+        <div class="cp-card" style="text-align:center;padding:40px">
+          <div style="font-size:28px;margin-bottom:12px">🔍</div>
+          <div class="cp-logo-sub" style="font-size:12px;letter-spacing:3px">AI ищет конкурентов в интернете...</div>
+          <div style="margin-top:16px">
+            <div class="cp-progress-bar-bg"><div class="cp-progress-bar" style="width:0%" id="cpSearchProgress"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: SELECT -->
+    <div id="cpStep2" style="display:none">
+      <div class="cp-card">
+        <div class="cp-card-tag">// ШАГ 2 — ВЫБЕРИ САЙТЫ ДЛЯ АНАЛИЗА</div>
+        <div style="font-size:12px;color:#666;margin-bottom:16px">AI нашёл следующих конкурентов. Выбери тех, кого анализировать:</div>
+        <div id="cpFoundList" class="cp-found-list"></div>
+        <div class="cp-flex cp-mt">
+          <button class="cp-btn" onclick="cpStartAnalysis()">▶ Анализировать выбранных</button>
+          <button class="cp-btn-ghost" onclick="cpBackToStep1()">← Назад</button>
+          <span id="cpSelectedCount" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: ANALYZING -->
+    <div id="cpStep3" style="display:none">
+      <div class="cp-card">
+        <div class="cp-card-tag">// ШАГ 3 — АНАЛИЗ</div>
+        <div class="cp-progress-wrap">
+          <div class="cp-progress-info">
+            <span class="cp-progress-label">ПРОГРЕСС АНАЛИЗА</span>
+            <span class="cp-progress-count" id="cpAnalyzeCount">0/0</span>
+          </div>
+          <div class="cp-progress-bar-bg">
+            <div class="cp-progress-bar" id="cpAnalyzeProgress" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="cp-status-list" id="cpStatusList"></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: RESULTS -->
+    <div id="cpStep4" style="display:none">
+      <div class="cp-topbar">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555;letter-spacing:2px">
+          НАЙДЕНО: <span style="color:#c8ff00" id="cpResultCount">0</span> КОНКУРЕНТОВ
+        </div>
+        <div class="cp-flex">
+          <div class="cp-tabs" style="margin-bottom:0;border:none">
+            <button class="cp-tab active" id="cpViewCards" onclick="cpSetView('cards')">⊞ Карточки</button>
+            <button class="cp-tab" id="cpViewTable" onclick="cpSetView('table')">≡ Таблица</button>
+          </div>
+          <button class="cp-btn-ghost" onclick="cpBackToStep1()">↺ Новый поиск</button>
+        </div>
+      </div>
+
+      <div id="cpCardsView">
+        <div class="cp-results-grid" id="cpResultsGrid"></div>
+      </div>
+
+      <div id="cpTableView" style="display:none">
+        <div class="cp-table-wrap">
+          <table class="cp-table">
+            <thead>
+              <tr>
+                <th>Компания</th>
+                <th>УТП / Слоган</th>
+                <th>Цены</th>
+                <th>Услуги</th>
+                <th>Рейтинг</th>
+                <th>Контент</th>
+                <th>Слабости</th>
+                <th>Возможности</th>
+              </tr>
+            </thead>
+            <tbody id="cpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// STATE
+var cpResults = [];
+var cpFoundCompetitors = [];
+var cpManualUrlsList = [];
+
+// STEP NAVIGATION
+function cpSetStep(n) {
+  [1,2,3,4].forEach(function(i) {
+    document.getElementById('cpStep'+i).style.display = i===n ? 'block' : 'none';
+    var tab = document.getElementById('cpTab'+i);
+    tab.className = 'cp-step-tab' + (i===n ? ' active' : i<n ? ' done' : '');
+    if(i<n) tab.querySelector('.cp-step-num').textContent = '✓';
+    else tab.querySelector('.cp-step-num').textContent = i;
+  });
+  document.getElementById('cpExportBtn').style.display = n===4 ? 'block' : 'none';
+}
+
+function cpBackToStep1() { cpSetStep(1); }
+function cpShowManual() {
+  var b = document.getElementById('cpManualBlock');
+  b.style.display = b.style.display==='none' ? 'block' : 'none';
+}
+
+// CLAUDE API CALL
+async function cpCallClaude(messages, system, useSearch) {
+  var body = {
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1000,
+    messages: messages
+  };
+  if(system) body.system = system;
+  if(useSearch) body.tools = [{ type: 'web_search_20250305', name: 'web_search' }];
+
+  var res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  var data = await res.json();
+  return (data.content||[]).map(function(b){ return b.text||''; }).filter(Boolean).join('\n');
+}
+
+// STEP 1: SEARCH COMPETITORS
+async function cpSearchCompetitors() {
+  var niche = document.getElementById('cpNiche').value.trim();
+  var region = document.getElementById('cpRegion').value.trim();
+  var extra = document.getElementById('cpExtra').value.trim();
+  if(!niche||!region) { alert('Заполни сферу деятельности и регион'); return; }
+
+  document.getElementById('cpSearching').style.display = 'block';
+  document.getElementById('cpSearchBtn').disabled = true;
+
+  // animate progress
+  var prog = document.getElementById('cpSearchProgress');
+  var pct = 0;
+  var interval = setInterval(function(){ pct = Math.min(pct+3, 85); prog.style.width=pct+'%'; }, 200);
+
+  try {
+    var prompt = 'Найди 8-10 реальных конкурентов в нише "' + niche + '" в регионе "' + region + '"' +
+      (extra ? ', дополнительно: '+extra : '') +
+      '. Верни ТОЛЬКО JSON массив объектов без markdown: [{"name":"Название","url":"https://...","description":"краткое описание"}]. Только реальные существующие сайты!';
+
+    var text = await cpCallClaude([{role:'user',content:prompt}], null, true);
+    clearInterval(interval);
+    prog.style.width = '100%';
+
+    var clean = text.replace(/```json|```/g,'').trim();
+    var match = clean.match(/\[[\s\S]*\]/);
+    if(!match) throw new Error('no json');
+    cpFoundCompetitors = JSON.parse(match[0]);
+
+    // render found list
+    var list = document.getElementById('cpFoundList');
+    list.innerHTML = '';
+    cpFoundCompetitors.forEach(function(c, i) {
+      var item = document.createElement('div');
+      item.className = 'cp-found-item';
+      item.innerHTML = '<input type="checkbox" class="cp-found-check" id="cpCheck'+i+'" checked onchange="cpUpdateSelectedCount()"> ' +
+        '<div style="flex:1"><div class="cp-found-name">'+cpEsc(c.name)+'</div>' +
+        '<div class="cp-found-url">'+cpEsc(c.url)+'</div>' +
+        '<div style="font-size:11px;color:#555;margin-top:2px">'+cpEsc(c.description||'')+'</div></div>';
+      list.appendChild(item);
+    });
+    cpUpdateSelectedCount();
+
+    document.getElementById('cpSearching').style.display = 'none';
+    document.getElementById('cpSearchBtn').disabled = false;
+    cpSetStep(2);
+
+  } catch(e) {
+    clearInterval(interval);
+    document.getElementById('cpSearching').style.display = 'none';
+    document.getElementById('cpSearchBtn').disabled = false;
+    alert('Ошибка поиска. Попробуй ещё раз.');
+  }
+}
+
+function cpUpdateSelectedCount() {
+  var total = cpFoundCompetitors.length;
+  var checked = 0;
+  for(var i=0;i<total;i++) {
+    if(document.getElementById('cpCheck'+i) && document.getElementById('cpCheck'+i).checked) checked++;
+  }
+  document.getElementById('cpSelectedCount').textContent = 'Выбрано: '+checked+' из '+total;
+}
+
+// MANUAL
+function cpSyncManual() {}
+function cpAddManualRow() {
+  var c = document.getElementById('cpManualUrls');
+  var inp = document.createElement('input');
+  inp.className = 'cp-input';
+  inp.placeholder = 'https://competitor.ru';
+  c.appendChild(inp);
+}
+function cpGoToAnalyze() {
+  var inputs = document.getElementById('cpManualUrls').querySelectorAll('input');
+  cpFoundCompetitors = [];
+  inputs.forEach(function(inp) {
+    var v = inp.value.trim();
+    if(v) cpFoundCompetitors.push({ name: v.replace(/https?:\/\//,'').split('/')[0], url: v, description: '' });
+  });
+  if(!cpFoundCompetitors.length) { alert('Введи хотя бы один URL'); return; }
+  cpStartAnalysis();
+}
+
+// STEP 3: ANALYZE
+async function cpStartAnalysis() {
+  var selected = [];
+  cpFoundCompetitors.forEach(function(c, i) {
+    var chk = document.getElementById('cpCheck'+i);
+    if(!chk || chk.checked) selected.push(c);
+  });
+  if(!selected.length) { alert('Выбери хотя бы одного конкурента'); return; }
+
+  cpResults = [];
+  cpSetStep(3);
+
+  var statusList = document.getElementById('cpStatusList');
+  statusList.innerHTML = '';
+  selected.forEach(function(c, i) {
+    var el = document.createElement('div');
+    el.className = 'cp-status-item';
+    el.id = 'cpStatus'+i;
+    el.innerHTML = '<div class="cp-status-dot idle" id="cpDot'+i+'"></div>' +
+      '<div class="cp-status-url">'+cpEsc(c.url)+'</div>' +
+      '<div class="cp-status-state" id="cpState'+i+'">ожидание</div>';
+    statusList.appendChild(el);
+  });
+
+  var system = 'Ты аналитик конкурентов. Получишь контент сайта. Верни ТОЛЬКО JSON без markdown:\n' +
+    '{"company_name":"","tagline":"","services":[],"prices":[],"advantages":[],' +
+    '"contacts":{"phone":"","email":"","address":""},"rating":"","reviews_summary":"",' +
+    '"cta":"","content_quality":"низкое/среднее/высокое","site_structure":[],' +
+    '"weaknesses":[],"opportunities":[]}';
+
+  for(var i=0; i<selected.length; i++) {
+    var c = selected[i];
+    document.getElementById('cpDot'+i).className = 'cp-status-dot loading';
+    document.getElementById('cpState'+i).className = 'cp-status-state loading';
+    document.getElementById('cpState'+i).textContent = 'анализирую...';
+    document.getElementById('cpAnalyzeCount').textContent = i+'/'+selected.length;
+    document.getElementById('cpAnalyzeProgress').style.width = (i/selected.length*100)+'%';
+
+    try {
+      var fetchText = await cpCallClaude([{role:'user',content:'Зайди на сайт '+c.url+' и собери весь контент: заголовки, услуги, цены, контакты, отзывы, преимущества, структуру меню. Верни сырой текст.'}], null, true);
+      var analyzeText = await cpCallClaude([{role:'user',content:'URL: '+c.url+'\n\nКонтент:\n'+fetchText}], system, false);
+      var clean = analyzeText.replace(/```json|```/g,'').trim();
+      var match = clean.match(/\{[\s\S]*\}/);
+      var data = match ? JSON.parse(match[0]) : {};
+      data.company_name = data.company_name || c.name;
+      cpResults.push({ url: c.url, status: 'done', data: data });
+      document.getElementById('cpDot'+i).className = 'cp-status-dot done';
+      document.getElementById('cpState'+i).className = 'cp-status-state done';
+      document.getElementById('cpState'+i).textContent = 'готово ✓';
+    } catch(e) {
+      cpResults.push({ url: c.url, status: 'error', data: null });
+      document.getElementById('cpDot'+i).className = 'cp-status-dot error';
+      document.getElementById('cpState'+i).className = 'cp-status-state error';
+      document.getElementById('cpState'+i).textContent = 'ошибка';
+    }
+  }
+
+  document.getElementById('cpAnalyzeCount').textContent = selected.length+'/'+selected.length;
+  document.getElementById('cpAnalyzeProgress').style.width = '100%';
+
+  setTimeout(function(){ cpShowResults(); }, 600);
+}
+
+// STEP 4: RESULTS
+function cpShowResults() {
+  var done = cpResults.filter(function(r){ return r.status==='done' && r.data; });
+  document.getElementById('cpResultCount').textContent = done.length;
+  cpSetStep(4);
+
+  // CARDS
+  var grid = document.getElementById('cpResultsGrid');
+  grid.innerHTML = '';
+  done.forEach(function(r) {
+    var d = r.data;
+    var qualColor = d.content_quality==='высокое' ? '#c8ff00' : d.content_quality==='среднее' ? '#ffaa00' : '#555';
+    var card = document.createElement('div');
+    card.className = 'cp-result-card';
+    card.innerHTML =
+      '<div class="cp-result-name">'+cpEsc(d.company_name||'')+'</div>' +
+      '<div class="cp-result-url">'+cpEsc(r.url)+'</div>' +
+      (d.tagline ? '<div style="font-size:12px;color:#aaa;margin-bottom:14px;font-style:italic">«'+cpEsc(d.tagline)+'»</div>' : '') +
+
+      (d.services&&d.services.length ? '<div class="cp-result-section"><div class="cp-result-section-title">Услуги</div><div class="cp-tags">'+
+        d.services.slice(0,5).map(function(s){ return '<span class="cp-tag">'+cpEsc(s)+'</span>'; }).join('')+
+        (d.services.length>5?'<span style="font-size:10px;color:#444">+'+( d.services.length-5)+'</span>':'')+
+      '</div></div>' : '') +
+
+      (d.prices&&d.prices.length ? '<div class="cp-result-section"><div class="cp-result-section-title">Цены</div>'+
+        d.prices.slice(0,3).map(function(p){ return '<div class="cp-price-row">→ '+cpEsc(p)+'</div>'; }).join('')+
+      '</div>' : '') +
+
+      '<div style="display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap">' +
+        (d.contacts&&d.contacts.phone ? '<div><div class="cp-result-section-title" style="margin-bottom:2px">Тел.</div><div style="font-size:11px">'+cpEsc(d.contacts.phone)+'</div></div>' : '') +
+        (d.rating ? '<div><div class="cp-result-section-title" style="margin-bottom:2px">Рейтинг</div><div style="font-size:11px;color:#ffaa00">★ '+cpEsc(d.rating)+'</div></div>' : '') +
+        '<div><div class="cp-result-section-title" style="margin-bottom:2px">Контент</div><div class="cp-quality-badge" style="background:'+qualColor+'22;color:'+qualColor+'">'+cpEsc(d.content_quality||'—')+'</div></div>' +
+      '</div>' +
+
+      (d.weaknesses&&d.weaknesses.length ? '<div style="background:#1a0000;border:1px solid #330000;border-radius:2px;padding:10px;margin-bottom:10px"><div style="font-size:9px;letter-spacing:3px;color:#ff4444;margin-bottom:6px">СЛАБЫЕ СТОРОНЫ</div>'+
+        d.weaknesses.slice(0,2).map(function(w){ return '<div class="cp-weak-item">'+cpEsc(w)+'</div>'; }).join('')+
+      '</div>' : '') +
+
+      (d.opportunities&&d.opportunities.length ? '<div style="background:#001a00;border:1px solid #003300;border-radius:2px;padding:10px"><div style="font-size:9px;letter-spacing:3px;color:#c8ff00;margin-bottom:6px">ВОЗМОЖНОСТИ</div>'+
+        d.opportunities.slice(0,2).map(function(o){ return '<div class="cp-opp-item">'+cpEsc(o)+'</div>'; }).join('')+
+      '</div>' : '');
+    grid.appendChild(card);
+  });
+
+  // TABLE
+  var tbody = document.getElementById('cpTableBody');
+  tbody.innerHTML = '';
+  done.forEach(function(r, i) {
+    var d = r.data;
+    var qualColor = d.content_quality==='высокое' ? '#c8ff00' : d.content_quality==='среднее' ? '#ffaa00' : '#555';
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td style="font-weight:700;color:#c8ff00">'+cpEsc(d.company_name||'')+'</td>' +
+      '<td style="font-size:11px;color:#aaa;max-width:160px">'+cpEsc(d.tagline||'—')+'</td>' +
+      '<td>'+(d.prices||[]).slice(0,2).map(function(p){ return '<div style="font-size:10px;color:#c8ff00;margin-bottom:2px">'+cpEsc(p)+'</div>'; }).join('')+'</td>' +
+      '<td style="color:#888">'+(d.services||[]).length+'</td>' +
+      '<td style="color:#ffaa00">'+(d.rating?'★ '+d.rating:'—')+'</td>' +
+      '<td><span style="background:'+qualColor+'22;color:'+qualColor+';padding:2px 8px;font-size:10px;border-radius:2px">'+cpEsc(d.content_quality||'—')+'</span></td>' +
+      '<td>'+(d.weaknesses||[]).slice(0,2).map(function(w){ return '<div style="font-size:10px;color:#ff8888;margin-bottom:2px">✕ '+cpEsc(w)+'</div>'; }).join('')+'</td>' +
+      '<td>'+(d.opportunities||[]).slice(0,2).map(function(o){ return '<div style="font-size:10px;color:#aaffaa;margin-bottom:2px">✓ '+cpEsc(o)+'</div>'; }).join('')+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function cpSetView(v) {
+  document.getElementById('cpCardsView').style.display = v==='cards'?'block':'none';
+  document.getElementById('cpTableView').style.display = v==='table'?'block':'none';
+  document.getElementById('cpViewCards').className = 'cp-tab'+(v==='cards'?' active':'');
+  document.getElementById('cpViewTable').className = 'cp-tab'+(v==='table'?' active':'');
+}
+
+// EXPORT CSV
+function cpExportCSV() {
+  var done = cpResults.filter(function(r){ return r.status==='done'&&r.data; });
+  if(!done.length) return;
+  var headers = ['URL','Компания','Слоган/УТП','Услуги','Цены','Преимущества','Телефон','Email','Адрес','Рейтинг','Отзывы','CTA','Качество контента','Разделы сайта','Слабые стороны','Возможности'];
+  var rows = done.map(function(r){
+    var d = r.data;
+    return [
+      r.url, d.company_name||'', d.tagline||'',
+      (d.services||[]).join(' | '), (d.prices||[]).join(' | '), (d.advantages||[]).join(' | '),
+      (d.contacts&&d.contacts.phone)||'', (d.contacts&&d.contacts.email)||'', (d.contacts&&d.contacts.address)||'',
+      d.rating||'', d.reviews_summary||'', d.cta||'', d.content_quality||'',
+      (d.site_structure||[]).join(' | '), (d.weaknesses||[]).join(' | '), (d.opportunities||[]).join(' | ')
+    ].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; });
+  });
+  var csv = '\uFEFF' + [headers].concat(rows).map(function(r){ return r.join(','); }).join('\n');
+  var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'competitors_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+function cpEsc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
